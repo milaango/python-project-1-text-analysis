@@ -94,8 +94,7 @@ def count_alphabetical_strings(list_of_words: list) -> tuple:
 
 def count_frequencies(list_of_words: list) -> tuple:
     """
-    Function that counts the frequencies of words with the same length,
-        with the maximum length of words = 15.
+    Function that counts the frequencies of words with the same length.
 
     :param list_of_words: a list containing words (str)
     :type list_of_words: list
@@ -109,8 +108,9 @@ def count_frequencies(list_of_words: list) -> tuple:
     (0, 3, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     """
     
+    max_length = len(max(list_of_words, key=len)) if list_of_words else 0
     counts = list()
-    for number in range(15):
+    for number in range(max_length):
         calculator = 0
         for word in list_of_words:
             if len(word) == number + 1:
@@ -182,12 +182,13 @@ if registered_users.get(user_name_input) == password_input:
         print(f"The sum of all the numbers {sum_of_numbers}.")
 
         # printing a frequency chart for words of the same length:
-        
-        print("-" * 40)
-        print(f"LEN|  OCCURENCES  |NR.")
-        print("-" * 40)
-        word_counts = count_frequencies(words)
 
+        print("-" * 40)
+        print(f"LEN| OCCURRENCES |NR.")
+        print("-" * 40)
+
+        word_counts = count_frequencies(words)
+        
         for number in range(len(word_counts)):
             if word_counts[number] != 0: # only if frequencies > 0
                 stars = "*" * word_counts[number]
@@ -212,6 +213,6 @@ if registered_users.get(user_name_input) == password_input:
                         + "|" 
                         + str(len(stars))
                     )
-
+    
 else:
     print("unregistered user, terminating the program..")
